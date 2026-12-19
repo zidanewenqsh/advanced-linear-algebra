@@ -1,0 +1,31 @@
+{
+  // clangd 配置 / clangd settings
+
+  // 使用 compile_commands.json 驱动 clangd
+  // Use compile_commands.json to drive clangd
+  "clangd.path": "/usr/bin/clangd",
+  "clangd.arguments": [
+    "--background-index",
+    "--compile-commands-dir=${workspaceFolder}/build",
+    "--clang-tidy",
+    "--header-insertion=iwyu",
+    "--completion-style=detailed",
+    "--pch-storage=memory"
+  ],
+
+  // 文件保存时自动运行 clang-format/clang-tidy 修复
+  // Run clang-format/clang-tidy fixes on save
+  "editor.formatOnSave": false,
+
+  // C++ 文件关联
+  // File associations for C++
+  "files.associations": {
+    "*.cpp": "cpp",
+    "*.h": "cpp",
+    "*.hpp": "cpp"
+  },
+
+  // 让 IntelliSense 不与 clangd 冲突
+  // Disable conflicting IntelliSense
+  "C_Cpp.intelliSenseEngine": "disabled"
+}

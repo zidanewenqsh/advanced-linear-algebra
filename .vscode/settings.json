@@ -27,5 +27,7 @@
 
   // 让 IntelliSense 不与 clangd 冲突
   // Disable conflicting IntelliSense
-  "C_Cpp.intelliSenseEngine": "disabled"
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "python-envs.defaultEnvManager": "ms-python.python:conda",
+  "python-envs.defaultPackageManager": "ms-python.python:conda"
 }

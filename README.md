@@ -66,6 +66,16 @@ docs/              # 推导笔记与报告 / Derivations & reports
 |------|------|------|
 | 01 | [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | 向量在直线上的投影 / Vector projection onto a line |
 
+编号 `01` 同时对应三份对照实现：
+
+The id `01` corresponds to three companion implementations:
+
+| 文件 | 作用 |
+|------|------|
+| [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | C++ 数值实现 / C++ numerical implementation |
+| [01-vector_projection.py](python/reference/01-vector_projection.py) | NumPy 数值验证 / NumPy verification |
+| [01-vector_projection_symbolic.py](python/reference/01-vector_projection_symbolic.py) | SymPy 符号推导 / SymPy symbolic derivation |
+
 ---
 
 ## IDE 配置 / IDE Setup

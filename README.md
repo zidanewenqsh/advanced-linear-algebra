@@ -66,15 +66,14 @@ docs/              # 推导笔记与报告 / Derivations & reports
 |------|------|------|
 | 01 | [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | 向量在直线上的投影 / Vector projection onto a line |
 
-编号 `01` 同时对应三份对照实现：
+编号对应关系：C++ 实现在 `projects/A_linear_space/`，Python 参考在 `python/reference/`，编号一致。
 
-The id `01` corresponds to three companion implementations:
+Each id maps C++ implementation in `projects/A_linear_space/` to Python reference in `python/reference/`.
 
-| 文件 | 作用 |
-|------|------|
-| [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | C++ 数值实现 / C++ numerical implementation |
-| [01-vector_projection.py](python/reference/01-vector_projection.py) | NumPy 数值验证 / NumPy verification |
-| [01-vector_projection_symbolic.py](python/reference/01-vector_projection_symbolic.py) | SymPy 符号推导 / SymPy symbolic derivation |
+| 编号 | C++ | Python | 主题 |
+|------|-----|--------|------|
+| 01 | [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | [01-vector_projection.py](python/reference/01-vector_projection.py) · [01-vector_projection_symbolic.py](python/reference/01-vector_projection_symbolic.py) | 向量投影 / Vector projection |
+| 02 | [02-rank_numerical.cpp](projects/A_linear_space/02-rank_numerical.cpp) | [02-rank_and_subspaces.py](python/reference/02-rank_and_subspaces.py) · [02-rank_numerical.py](python/reference/02-rank_numerical.py) | 秩与子空间 / Rank and subspaces |
 
 ---
 

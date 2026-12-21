@@ -75,6 +75,7 @@ Each id maps C++ implementation in `projects/A_linear_space/` to Python referenc
 | 01 | [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | [01-vector_projection.py](python/reference/01-vector_projection.py) · [01-vector_projection_symbolic.py](python/reference/01-vector_projection_symbolic.py) | 向量投影 / Vector projection |
 | 02 | [02-rank_numerical.cpp](projects/A_linear_space/02-rank_numerical.cpp) | [02-rank_and_subspaces.py](python/reference/02-rank_and_subspaces.py) · [02-rank_numerical.py](python/reference/02-rank_numerical.py) | 秩与子空间 / Rank and subspaces |
 | 03 | [03-rref_and_four_subspaces.cpp](projects/A_linear_space/03-rref_and_four_subspaces.cpp) | [03-rref_and_four_subspaces.py](python/reference/03-rref_and_four_subspaces.py) | 行化简与四个基本子空间 / RREF and four subspaces |
+| 04 | [04-svd_four_subspaces.cpp](projects/A_linear_space/04-svd_four_subspaces.cpp) | [04-sympy_four_subspaces_orthogonality.py](python/reference/04-sympy_four_subspaces_orthogonality.py) · [04-numpy_svd_four_subspaces.py](python/reference/04-numpy_svd_four_subspaces.py) | SVD 四个基本子空间与正交性 / SVD four subspaces and orthogonality |
 
 ---
 

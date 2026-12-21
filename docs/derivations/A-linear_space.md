@@ -151,7 +151,31 @@ use SymPy to: (1) compute and factor $\det A(t)$; (2) find values of $t$ causing
 
 ## 实践 A：数学推导
 
-### A3：秩-零化度定理
+### A3：独立证明 Row(A) = N(A)^⊥
+
+**题目：** 独立证明 $\text{Row}(A) = N(A)^\perp$
+
+---
+
+### A4：独立证明 Col(A) = N(A^T)^⊥
+
+**题目：** 独立证明 $\text{Col}(A) = N(A^T)^\perp$
+
+---
+
+### A5：证明输入空间和输出空间的正交直和分解
+
+**题目：** 证明输入空间和输出空间的正交直和分解
+
+---
+
+### A6：证明 N(A^T A) = N(A)
+
+**题目：** 证明 $N(A^T A) = N(A)$
+
+---
+
+### A7：秩-零化度定理
 
 **题目：** 独立证明秩-零化度定理：对 $m \times n$ 矩阵 $A$，
 
@@ -185,7 +209,7 @@ $$\text{rank}(A) + \text{nullity}(A) = r + k = n \qquad \blacksquare$$
 
 ---
 
-### A4：非齐次方程组的通解为特解加零空间
+### A8：非齐次方程组的通解为特解加零空间
 
 **题目：** 证明：若 $A\mathbf{x} = \mathbf{b}$ 有解，则其通解为
 
@@ -209,7 +233,7 @@ $$A\mathbf{x}_h = A\mathbf{x} - A\mathbf{x}_p = \mathbf{b} - \mathbf{b} = \mathb
 
 ---
 
-### A5：满列秩当且仅当零空间只有零向量
+### A9：满列秩当且仅当零空间只有零向量
 
 **题目：** 证明：$m \times n$ 矩阵 $A$ 满列秩（$\text{rank}(A) = n$）当且仅当 $\ker(A) = \{\mathbf{0}\}$。
 
@@ -222,7 +246,7 @@ $$A\mathbf{x}_h = A\mathbf{x} - A\mathbf{x}_p = \mathbf{b} - \mathbf{b} = \mathb
 
 ---
 
-### A6：构造秩为 2 的 $3 \times 4$ 矩阵并求零空间基
+### A10：构造秩为 2 的 $3 \times 4$ 矩阵并求零空间基
 
 **题目：** 构造一个 $3 \times 4$、秩为 2 的矩阵，求其零空间基。
 
@@ -255,142 +279,76 @@ for v in A.nullspace():
 
 ---
 
-## Practice A: Mathematical Derivations
-
-### A3: Rank–Nullity Theorem
-
-**Proof sketch:** Extend a basis $\{\mathbf{n}_1,\ldots,\mathbf{n}_k\}$ of $\ker(A)$ to a basis of $\mathbb{R}^n$ by adding $\{\mathbf{v}_1,\ldots,\mathbf{v}_r\}$. Show that $\{A\mathbf{v}_1,\ldots,A\mathbf{v}_r\}$ is linearly independent and spans $\text{Im}(A)$, so $\dim\text{Im}(A)=r$. Then $r+k=n$. **Property used:** basis extension theorem and **linear independence** (/ˈlɪniər ˌɪndɪˈpɛndəns/).
-
-### A4: General Solution = Particular + Homogeneous
-
-**Proof sketch:** Sufficiency: $A(\mathbf{x}_p+\mathbf{x}_h)=\mathbf{b}+\mathbf{0}=\mathbf{b}$. Necessity: for any solution $\mathbf{x}$, the difference $\mathbf{x}-\mathbf{x}_p$ lies in the **null space** (/nʌl speɪs/). **Property used:** linearity of $A$.
-
-### A5: Full Column Rank iff Trivial Null Space
-
-**Proof:** Immediate from the **rank–nullity theorem** (/ræŋk ˈnjuːlɪti ˈθɪərəm/): $\text{rank}(A)=n \Leftrightarrow \text{nullity}(A)=0 \Leftrightarrow \ker(A)=\{\mathbf{0}\}$.
-
-### A6: Construct a $3\times4$ Rank-2 Matrix and Find Its Null Space
-
-Take the first two columns linearly independent and the last two as their **linear combinations** (/ˈlɪniər ˌkɒmbɪˈneɪʃənz/). The **RREF** (/ˌɑr ɑr iː ɛf/) has two pivot columns; two free variables give a two-dimensional null space, consistent with the rank–nullity theorem ($4-2=2$).
-
----
-
 ## 实践 B：SymPy 符号分析
 
-### B1：含参数 $t$ 的矩阵——秩下降条件
+### B1：手工求解一个 4×3 秩为 2 的距离的四个子空间
 
-**题目：** 构造含参数 $t$ 的矩阵，分析所有使秩下降的参数值；计算特殊参数下的 RREF、零空间与列空间；用符号矩阵乘法验证 $A\mathbf{z} = \mathbf{0}$。
-
-**参考矩阵（沿用 A2 的 $A(t)$）：**
-
-$$A(t) = \begin{bmatrix} 1 & 2 & 1 \\ 2 & t & 2 \\ 0 & 0 & t-4 \end{bmatrix}$$
-
-```python
-import sympy as sp
-
-t = sp.symbols("t", real=True)
-
-A = sp.Matrix([
-    [1, 2,   1  ],
-    [2, t,   2  ],
-    [0, 0, t - 4],
-])
-
-# 1. 秩下降条件
-det_A = sp.factor(A.det())
-print("det A(t) =", det_A)
-print("秩下降参数：", sp.solve(det_A, t))
-
-# 2. t=4 时的 RREF、零空间、列空间
-A4 = A.subs(t, 4)
-R, pivots = A4.rref()
-print("\nt=4  RREF:"); sp.pprint(R)
-print("pivot cols:", pivots)
-print("nullspace:"); [sp.pprint(v) for v in A4.nullspace()]
-print("colspace:");  [sp.pprint(v) for v in A4.columnspace()]
-
-# 3. 符号验证 A*z = 0
-z = A4.nullspace()[0]
-print("\nA*z =", sp.simplify(A4 * z))
-```
-
-**输出要点：**
-- $\det A(t) = (t-4)^2$，仅 $t=4$ 时秩下降
-- $t=4$：零空间二维，$A\mathbf{z} = \mathbf{0}$ 符号验证通过
+**题目：** 手工求解一个 $4 \times 3$ 秩为 2 的距离的四个子空间。
 
 ---
 
-## Practice B: SymPy Symbolic Analysis
+### B2：用 SymPy 验证所有基和维数
 
-### B1: Parametric Matrix — Rank-Drop Conditions
+**题目：** 用 SymPy 验证所有基和维数。
 
-Use `sp.factor`, `A.rref()`, `A.nullspace()`, `A.columnspace()`, and symbolic matrix multiplication to analyze when **rank** (/ræŋk/) drops, inspect subspace structure at special parameters, and verify $A\mathbf{z}=\mathbf{0}$ symbolically. Key result: $\det A(t)=(t-4)^2$, rank drops only at $t=4$.
+---
+
+### B3：使用符号积验证两对正交关系
+
+**题目：** 使用符号积验证两对正交关系。
 
 ---
 
 ## 实践 C：NumPy / Eigen 工程实验
 
-### C1：20 个不同矩阵的 SVD 与 FullPivLU 分析
+### C1：生成不同类型的矩阵并分析秩与秩距阵
 
-**题目：** 生成至少 20 个不同尺寸、不同秩的矩阵，使用 SVD 与 FullPivLU 分析秩及零空间；检查秩-零化度关系和零空间残差；对接近秩亏的矩阵改变阈值，观察数值秩变化。
+**题目：** 生成满秩、秩亏、非方阵和秩为 1 的矩阵，使用 NumPy / Eigen 计算其秩与秩距阵。
 
-```python
-import numpy as np
+---
 
-np.set_printoptions(precision=4, formatter={"float_kind": "{:.4e}".format})
+### C2：通过完整 SVD 提取四个子空间的标准正交基
 
-rng = np.random.default_rng(42)
-results = []
+**题目：** 通过完整 SVD 提取四个子空间的标准正交基。
 
-# 生成 20 个测试矩阵：随机秩 r 的矩阵 = U[:,:r] @ diag(s[:r]) @ Vt[:r,:]
-sizes = [(3,3),(3,4),(4,3),(4,5),(5,4),(6,6),(6,8),(8,6),
-         (5,5),(5,6),(7,5),(8,8),(4,6),(6,4),(3,6),
-         (5,3),(7,7),(6,5),(4,4),(9,6)]
+---
 
-for m, n in sizes:
-    r = rng.integers(1, min(m, n) + 1)   # 目标秩
-    U, _ = np.linalg.qr(rng.standard_normal((m, r)))
-    V, _ = np.linalg.qr(rng.standard_normal((n, r)))
-    s    = np.sort(rng.uniform(1, 10, r))[::-1]
-    A    = (U * s) @ V.T
+### C3：检查 AN = 0, A^T L = 0, R^T N = 0, C^T L = 0
 
-    # SVD 分析
-    sv        = np.linalg.svd(A, compute_uv=False)
-    num_rank  = np.linalg.matrix_rank(A)
-    nullity   = n - num_rank
+**题目：** 检查 $AN = 0$, $A^T L = 0$, $R^T N = 0$, $C^T L = 0$。
 
-    # 零空间残差（用 SVD 最小奇异向量）
-    _, _, Vt  = np.linalg.svd(A, full_matrices=True)
-    null_vecs = Vt[num_rank:].T          # 零空间基（列）
-    residual  = np.linalg.norm(A @ null_vecs) if nullity > 0 else 0.0
+---
 
-    results.append({
-        "shape": (m, n), "target_rank": r,
-        "num_rank": num_rank, "nullity": nullity,
-        "rank_nullity_ok": (num_rank + nullity == n),
-        "residual": residual,
-    })
+### C4：改变奇异值阈值，观察接近零空间维数的变化
 
-print(f"{'shape':>8}  {'r_target':>8}  {'r_num':>6}  {'nullity':>7}  {'r+n=cols':>8}  {'residual':>12}")
-print("-" * 65)
-for d in results:
-    print(f"{str(d['shape']):>8}  {d['target_rank']:>8}  {d['num_rank']:>6}  "
-          f"{d['nullity']:>7}  {str(d['rank_nullity_ok']):>8}  {d['residual']:>12.4e}")
-
-# 接近秩亏矩阵：改变 SVD 阈值观察数值秩变化
-print("\n── 阈值敏感性 / Threshold sensitivity ──")
-A_near = np.array([[1., 1.], [1., 1. + 1e-10]])
-sv_near = np.linalg.svd(A_near, compute_uv=False)
-print("singular values:", sv_near)
-for tol in [1e-8, 1e-12, 1e-16, None]:
-    kw = {"tol": tol} if tol is not None else {}
-    print(f"tol={str(tol):>6}  rank={np.linalg.matrix_rank(A_near, **kw)}")
-```
+**题目：** 改变奇异值阈值，观察接近零空间维数的变化。
 
 ---
 
 ## Practice C: NumPy / Eigen Engineering Experiments
 
-### C1: SVD and FullPivLU Analysis on 20 Matrices
+## Practice C: NumPy / Eigen Engineering Experiments
 
-Generate 20 matrices of varying sizes and **ranks** (/ræŋks/) as $A = U \cdot \text{diag}(s) \cdot V^\top$ with controlled rank. For each: compute **numerical rank** (/njuːˈmɛrɪkəl ræŋk/) and **nullity** (/ˈnʌlɪti/) via SVD, verify $\text{rank}+\text{nullity}=n$, measure null-space **residual** (/rɪˈzɪdjuəl/) norm. For near-singular matrices, vary the SVD **threshold** (/ˈθrɛʃhoʊld/) to observe how numerical rank changes.
+### C1: Generate Different Matrix Types and Analyze Rank
+
+Generate **full-rank** (/fʊl ræŋk/), **rank-deficient** (/ræŋk dɪˈfɪʃənt/), **non-square** (/nɒn skuːər/), and **rank-1** (/ræŋk wʌn/) matrices; use NumPy / Eigen to compute their **rank** (/ræŋk/) and **rank profile** (/ræŋk ˈproʊfaɪl/).
+
+---
+
+### C2: Extract Orthonormal Bases of Four Subspaces via Complete SVD
+
+Use **complete SVD** (/siː viː diː/) to extract **standard orthonormal bases** (/stændərd ˌɔrθəˈnɔrməl ˈbeɪsiːz/) of all four subspaces: column space, row space, null space, and left null space.
+
+---
+
+### C3: Verify AN = 0, A^T L = 0, R^T N = 0, C^T L = 0
+
+Verify the **orthogonality relations** (/ˌɔrθəɡɒnəˈlɪti əˈreɪʃənz/): $AN = 0$, $A^T L = 0$, $R^T N = 0$, $C^T L = 0$, where $N, L, R, C$ are matrices whose columns form bases for the four subspaces.
+
+---
+
+### C4: Threshold Sensitivity — Near-Zero Null Space Dimension
+
+Change the **singular value threshold** (/ˈsɪŋɡjələr vælju ˈθrɛʃhoʊld/) to observe how the **near-zero null space dimension** (/nɪr zoʊ ruːl speɪs ˈdɪmɛnʃən/) changes for ill-conditioned matrices.
+
+---

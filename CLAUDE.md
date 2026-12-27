@@ -31,10 +31,10 @@ python python/reference/01-vector_projection.py
 | 编号 | 位置 | 用途 |
 |------|------|------|
 | `NN-name.cpp` | `projects/<章节>/` | C++ 数值实现，用 Eigen |
-| `NN-name.py` | `python/reference/` | NumPy 数值验证 |
-| `NN-name_symbolic.py` | `python/reference/` | SymPy 符号推导（可选） |
+| `NN-numpy_name.py` | `python/reference/` | NumPy 数值验证 |
+| `NN-sympy_name.py` | `python/reference/` | SymPy 符号推导（可选） |
 
-文档推导和习题解答放在 `docs/derivations/<章节>.md`，每章一个文件，题目编号格式为 `A1`、`A2`…
+文档推导和习题解答放在 `docs/derivations/<章节>.md`，每章一个文件，按课次编号「第1课」「第2课」……
 
 章节目录：
 
@@ -65,11 +65,9 @@ endforeach()
 
 - 新增 `.cpp` 文件后，主动编译并运行，将输出结果反馈给用户。
 - 新增题目或推导内容时，整理进 `docs/derivations/<章节>.md`，格式如下：
-  - 题目编号：`A1`、`A2`… 中文标题 + 英文标题
-  - 题目原文（含公式）
-  - 中文解答（含推导步骤）
-  - 英文解答（关键术语加粗并附 IPA 音标）
-  - 若有代码，只写 Python，不重复中英文，代码块放在中文解答之后
+  - 课次标题：`## 第N课：主题`，每课下含 `### 1.`、`### 2.`、`### 3.` 三个小节（数学推导 / SymPy / NumPy·Eigen），小节数量视课程内容而定
+  - 每个小节直接给出题目和完整解答，无需中英双语
+  - 若有代码示例，只写 Python，代码块放在解答之后
 - 提交前必须先检查 README.md 的章节进度表是否已更新，如有新增文件则先补充再提交。
 
 ## 依赖

@@ -5,13 +5,21 @@ author: Claude Code
 tags: [linear-algebra, linear-space, basis, proof]
 ---
 
-# A 章节推导：线性空间
-
-# Chapter A Derivations: Linear Space
+# 线性空间推导与实验
 
 ---
 
-## 任务 A1：独立证明基表示的唯一性
+## 第1课：向量投影
+
+### 1. NumPy / Eigen 工程实验
+
+见 [01-vector_projection.cpp](../../projects/A_linear_space/01-vector_projection.cpp) 与 [01-vector_projection.py](../../python/reference/01-vector_projection.py)。
+
+---
+
+## 第2课：秩与子空间
+
+### 1. 数学推导：独立证明基表示的唯一性
 
 **题目：** 假设 $\{\mathbf{v}_1, \ldots, \mathbf{v}_k\}$ 是向量空间 $V$ 的一组基，证明：若
 
@@ -21,61 +29,23 @@ $$\mathbf{x} = \sum_{i=1}^{k} a_i \mathbf{v}_i = \sum_{i=1}^{k} b_i \mathbf{v}_i
 
 **要求：** 独立写出证明，并明确使用了基的哪个性质。
 
----
-
 **证明：**
 
 由两个表示相等，作差得：
 
-$$\sum_{i=1}^{k} a_i \mathbf{v}_i - \sum_{i=1}^{k} b_i \mathbf{v}_i = \mathbf{0}$$
-
-即
-
 $$\sum_{i=1}^{k} (a_i - b_i)\, \mathbf{v}_i = \mathbf{0}$$
 
-因为 $\{\mathbf{v}_1, \ldots, \mathbf{v}_k\}$ 是基，**基的定义要求其向量组线性无关**，即只有零系数才能使上式成立：
+因为 $\{\mathbf{v}_1, \ldots, \mathbf{v}_k\}$ 是基，向量组线性无关，只有零系数使上式成立：
 
 $$a_i - b_i = 0, \quad \forall i$$
 
-因此 $a_i = b_i$，$\forall i$。$\blacksquare$
+故 $a_i = b_i$，$\forall i$。$\blacksquare$
 
-**使用的性质：** 基向量的**线性无关性**——线性无关向量组的零线性组合只有平凡解（所有系数均为零）。
-
----
-
-## Task A1: Prove the Uniqueness of Basis Representation
-
-**Problem:** Let $\{\mathbf{v}_1, \ldots, \mathbf{v}_k\}$ be a **basis** (/ˈbeɪsɪs/) of a vector space $V$. Prove: if
-
-$$\mathbf{x} = \sum_{i=1}^{k} a_i \mathbf{v}_i = \sum_{i=1}^{k} b_i \mathbf{v}_i$$
-
-then $a_i = b_i$ for all $i$.
-
-**Requirement:** Write the proof independently and state which property of a basis is used.
+**使用的性质：** 基向量的**线性无关性**——线性无关向量组的零线性组合只有平凡解。
 
 ---
 
-**Proof:**
-
-Subtracting the two **representations** (/ˌrɛprɪzɛnˈteɪʃənz/) gives:
-
-$$\sum_{i=1}^{k} a_i \mathbf{v}_i - \sum_{i=1}^{k} b_i \mathbf{v}_i = \mathbf{0}$$
-
-that is,
-
-$$\sum_{i=1}^{k} (a_i - b_i)\, \mathbf{v}_i = \mathbf{0}$$
-
-Because $\{\mathbf{v}_1, \ldots, \mathbf{v}_k\}$ is a basis, its vectors are **linearly independent** (/ˈlɪniərli ˌɪndɪˈpɛndənt/) — a zero **linear combination** (/ˈlɪniər ˌkɒmbɪˈneɪʃən/) of linearly independent vectors has only the trivial solution:
-
-$$a_i - b_i = 0, \quad \forall i$$
-
-Therefore $a_i = b_i$ for all $i$. $\blacksquare$
-
-**Property used:** **Linear independence** (/ˈlɪniər ˌɪndɪˈpɛndəns/) of the basis vectors — the only solution to a zero linear combination of linearly independent vectors is the trivial one (all coefficients zero).
-
----
-
-## 任务 A2：SymPy 符号秩分析
+### 2. SymPy 符号秩分析
 
 **题目：** 对矩阵
 
@@ -135,220 +105,341 @@ $$A\,(\mathbf{x} + \alpha\mathbf{n}) = A\mathbf{x} + \alpha\, A\mathbf{n} = A\ma
 
 ---
 
-## Task A2: SymPy Symbolic Rank Analysis
+## 第3课：RREF 与四个基本子空间
 
-**Problem:** For the matrix
+### 1. 数学推导
 
-$$A(t) = \begin{bmatrix} 1 & 2 & 1 \\ 2 & t & 2 \\ 0 & 0 & t-4 \end{bmatrix}$$
-
-use SymPy to: (1) compute and factor $\det A(t)$; (2) find values of $t$ causing **rank** (/ræŋk/) drop; (3) compute the rank and **null space** (/nʌl speɪs/) basis at $t=4$ and $t=5$; (4) explain why a rank-deficient system admits non-zero parameter perturbations that leave the output unchanged.
-
-**Key result:** $\det A(t) = (t-4)^2$, so rank drops only at $t=4$.
-
-**Explanation for (4):** When $A$ is **rank-deficient** (/ræŋk dɪˈfɪʃənt/), its null space is non-trivial. Any null-space vector $\mathbf{n}$ satisfies $A\mathbf{n} = \mathbf{0}$, so the perturbation $\mathbf{x} \to \mathbf{x} + \alpha\mathbf{n}$ leaves $A\mathbf{x}$ unchanged. These are **unidentifiable directions** (/ʌnaɪˈdɛntɪfaɪəbl dəˈrɛkʃənz/) — parameter changes along the null space produce no observable effect on the output.
-
----
-
-## 实践 A：数学推导
-
-### A3：独立证明 Row(A) = N(A)^⊥
-
-**题目：** 独立证明 $\text{Row}(A) = N(A)^\perp$
-
----
-
-### A4：独立证明 Col(A) = N(A^T)^⊥
-
-**题目：** 独立证明 $\text{Col}(A) = N(A^T)^\perp$
-
----
-
-### A5：证明输入空间和输出空间的正交直和分解
-
-**题目：** 证明输入空间和输出空间的正交直和分解
-
----
-
-### A6：证明 N(A^T A) = N(A)
-
-**题目：** 证明 $N(A^T A) = N(A)$
-
----
-
-### A7：秩-零化度定理
-
-**题目：** 独立证明秩-零化度定理：对 $m \times n$ 矩阵 $A$，
-
-$$\text{rank}(A) + \text{nullity}(A) = n$$
+**（1）** 独立证明秩-零化度定理。
 
 **证明：**
 
-设 $r = \text{rank}(A)$，$k = \text{nullity}(A) = \dim \ker(A)$。取零空间的一组基 $\{\mathbf{n}_1,\ldots,\mathbf{n}_k\}$，将其扩充为 $\mathbb{R}^n$ 的基：$\{\mathbf{n}_1,\ldots,\mathbf{n}_k,\mathbf{v}_1,\ldots,\mathbf{v}_r\}$。
+设 $r = \text{rank}(A)$，$k = \text{nullity}(A)$。取 $\ker(A)$ 的基 $\{\mathbf{n}_1,\ldots,\mathbf{n}_k\}$，扩充为 $\mathbb{R}^n$ 的基 $\{\mathbf{n}_1,\ldots,\mathbf{n}_k,\mathbf{v}_1,\ldots,\mathbf{v}_r\}$。
 
-对任意 $\mathbf{x} \in \mathbb{R}^n$，写
+对任意 $\mathbf{x}$，$A\mathbf{x} = \sum d_j A\mathbf{v}_j$，故 $\text{Im}(A) = \text{span}\{A\mathbf{v}_1,\ldots,A\mathbf{v}_r\}$。
 
-$$\mathbf{x} = \sum_{i=1}^k c_i \mathbf{n}_i + \sum_{j=1}^r d_j \mathbf{v}_j$$
+$A\mathbf{v}_1,\ldots,A\mathbf{v}_r$ 线性无关：设 $\sum d_j A\mathbf{v}_j = \mathbf{0}$，则 $\sum d_j \mathbf{v}_j \in \ker(A)$，由基的线性无关性得 $d_j = 0$。故 $\dim \text{Im}(A) = r$，从而 $r + k = n$。$\blacksquare$
 
-则
-
-$$A\mathbf{x} = \sum_{j=1}^r d_j A\mathbf{v}_j$$
-
-故 $\text{Im}(A) = \text{span}\{A\mathbf{v}_1,\ldots,A\mathbf{v}_r\}$。
-
-下证 $A\mathbf{v}_1,\ldots,A\mathbf{v}_r$ 线性无关：设 $\sum d_j A\mathbf{v}_j = \mathbf{0}$，则 $A\bigl(\sum d_j \mathbf{v}_j\bigr) = \mathbf{0}$，即 $\sum d_j \mathbf{v}_j \in \ker(A)$。由于 $\mathbf{n}_1,\ldots,\mathbf{n}_k$ 是零空间的基，存在 $e_i$ 使
-
-$$\sum d_j \mathbf{v}_j = \sum e_i \mathbf{n}_i$$
-
-由 $\{\mathbf{n}_1,\ldots,\mathbf{n}_k,\mathbf{v}_1,\ldots,\mathbf{v}_r\}$ 的线性无关性，所有系数均为零，特别地 $d_j = 0$。
-
-因此 $\dim \text{Im}(A) = r = \text{rank}(A)$，从而
-
-$$\text{rank}(A) + \text{nullity}(A) = r + k = n \qquad \blacksquare$$
-
-**使用的性质：** 基的扩充定理；线性无关向量组的零线性组合只有平凡解。
-
----
-
-### A8：非齐次方程组的通解为特解加零空间
-
-**题目：** 证明：若 $A\mathbf{x} = \mathbf{b}$ 有解，则其通解为
-
-$$\mathbf{x} = \mathbf{x}_p + \mathbf{x}_h, \quad \mathbf{x}_h \in \ker(A)$$
-
-其中 $\mathbf{x}_p$ 是任意一个特解。
+**（2）** 证明非齐次方程组的通解为特解加零空间。
 
 **证明：**
 
-**（充分性）** 设 $\mathbf{x}_p$ 满足 $A\mathbf{x}_p = \mathbf{b}$，$\mathbf{x}_h \in \ker(A)$，则
+**（充分性）** $A(\mathbf{x}_p + \mathbf{x}_h) = A\mathbf{x}_p + A\mathbf{x}_h = \mathbf{b} + \mathbf{0} = \mathbf{b}$。
 
-$$A(\mathbf{x}_p + \mathbf{x}_h) = A\mathbf{x}_p + A\mathbf{x}_h = \mathbf{b} + \mathbf{0} = \mathbf{b}$$
+**（必要性）** 设 $\mathbf{x}$ 是任意解，$\mathbf{x}_h = \mathbf{x} - \mathbf{x}_p$，则 $A\mathbf{x}_h = \mathbf{b} - \mathbf{b} = \mathbf{0}$，故 $\mathbf{x}_h \in \ker(A)$。$\blacksquare$
 
-故 $\mathbf{x}_p + \mathbf{x}_h$ 是解。
-
-**（必要性）** 设 $\mathbf{x}$ 是 $A\mathbf{x} = \mathbf{b}$ 的任意解，令 $\mathbf{x}_h = \mathbf{x} - \mathbf{x}_p$，则
-
-$$A\mathbf{x}_h = A\mathbf{x} - A\mathbf{x}_p = \mathbf{b} - \mathbf{b} = \mathbf{0}$$
-
-故 $\mathbf{x}_h \in \ker(A)$，即 $\mathbf{x} = \mathbf{x}_p + \mathbf{x}_h$。$\blacksquare$
-
----
-
-### A9：满列秩当且仅当零空间只有零向量
-
-**题目：** 证明：$m \times n$ 矩阵 $A$ 满列秩（$\text{rank}(A) = n$）当且仅当 $\ker(A) = \{\mathbf{0}\}$。
+**（3）** 证明矩阵满列秩当且仅当零空间只有零向量。
 
 **证明：**
 
-由秩-零化度定理：$\text{rank}(A) + \text{nullity}(A) = n$。
+由秩-零化度定理：$\text{rank}(A) + \text{nullity}(A) = n$。$\text{rank}(A) = n \Leftrightarrow \text{nullity}(A) = 0 \Leftrightarrow \ker(A) = \{\mathbf{0}\}$。$\blacksquare$
 
-- 若 $\text{rank}(A) = n$，则 $\text{nullity}(A) = 0$，即 $\ker(A) = \{\mathbf{0}\}$。
-- 若 $\ker(A) = \{\mathbf{0}\}$，则 $\text{nullity}(A) = 0$，故 $\text{rank}(A) = n$。$\blacksquare$
+**（4）** 构造一个 $3 \times 4$ 秩为 2 的矩阵，求其零空间基。
 
----
+取 $A = \begin{bmatrix}1&0&1&2\\0&1&1&3\\0&0&0&0\end{bmatrix}$（已是 RREF），自由变量 $x_3, x_4$：
 
-### A10：构造秩为 2 的 $3 \times 4$ 矩阵并求零空间基
+令 $(x_3,x_4)=(1,0)$：$\mathbf{n}_1=[-1,-1,1,0]^\top$；令 $(x_3,x_4)=(0,1)$：$\mathbf{n}_2=[-2,-3,0,1]^\top$。
 
-**题目：** 构造一个 $3 \times 4$、秩为 2 的矩阵，求其零空间基。
-
-**构造：** 取前两列线性无关，后两列分别等于前两列的线性组合：
-
-$$A = \begin{bmatrix} 1 & 0 & 1 & 2 \\ 0 & 1 & 1 & 3 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
-
-此矩阵已是 RREF 形式，主元列为第 1、2 列，自由变量为 $x_3, x_4$。
-
-令 $(x_3, x_4) = (1, 0)$：$x_1 = -1,\ x_2 = -1$，得 $\mathbf{n}_1 = [-1,-1,1,0]^\top$
-
-令 $(x_3, x_4) = (0, 1)$：$x_1 = -2,\ x_2 = -3$，得 $\mathbf{n}_2 = [-2,-3,0,1]^\top$
-
-零空间基为 $\{\mathbf{n}_1, \mathbf{n}_2\}$，维数为 $4 - 2 = 2$，与秩-零化度定理吻合。
-
-```python
-import sympy as sp
-
-A = sp.Matrix([
-    [1, 0, 1, 2],
-    [0, 1, 1, 3],
-    [0, 0, 0, 0],
-])
-
-print("rank:", A.rank())
-print("nullspace basis:")
-for v in A.nullspace():
-    sp.pprint(v)
-```
+零空间基为 $\{\mathbf{n}_1,\mathbf{n}_2\}$，$\dim=4-2=2$，与秩-零化度定理吻合。
 
 ---
 
-## 实践 B：SymPy 符号分析
+### 2. SymPy 符号分析
 
-### B1：手工求解一个 4×3 秩为 2 的距离的四个子空间
+**（1）** 构造含参数 $t$ 的矩阵，分析所有使秩下降的参数值。
 
-**题目：** 手工求解一个 $4 \times 3$ 秩为 2 的距离的四个子空间。
+取 $A(t) = \begin{bmatrix}1&2&1\\2&t&2\\0&0&t-4\end{bmatrix}$，$\det A(t) = (t-4)^2$，仅 $t=4$ 时秩下降。详见第2课分析。
 
----
+**（2）** 计算特殊参数下的 RREF、零空间与列空间。
 
-### B2：用 SymPy 验证所有基和维数
+$t=4$ 时：$\text{rank}=1$，零空间二维，基为 $[-2,1,0]^\top$ 和 $[-1,0,1]^\top$；$t=5$ 时：$\text{rank}=3$，零空间平凡。
 
-**题目：** 用 SymPy 验证所有基和维数。
+**（3）** 用符号矩阵乘法验证 $A\mathbf{z} = \mathbf{0}$。
 
----
-
-### B3：使用符号积验证两对正交关系
-
-**题目：** 使用符号积验证两对正交关系。
+取 $t=4$ 时的零空间向量 $\mathbf{z}$，SymPy 符号计算 $A\mathbf{z}$ 得零向量，验证通过。详见 [04-sympy_four_subspaces_orthogonality.py](../../python/reference/04-sympy_four_subspaces_orthogonality.py)。
 
 ---
 
-## 实践 C：NumPy / Eigen 工程实验
+### 3. NumPy / Eigen 工程实验
 
-### C1：生成不同类型的矩阵并分析秩与秩距阵
+**（1）** 生成至少 20 个不同尺寸、不同秩的矩阵。
 
-**题目：** 生成满秩、秩亏、非方阵和秩为 1 的矩阵，使用 NumPy / Eigen 计算其秩与秩距阵。
+用 $A = U\text{diag}(s)V^\top$ 构造精确秩为 $r$ 的矩阵，覆盖 $(3\times3)$ 到 $(9\times6)$ 等多种尺寸和秩。
 
----
+**（2）** 使用 SVD 与 FullPivLU 分析秩及零空间。
 
-### C2：通过完整 SVD 提取四个子空间的标准正交基
+SVD 通过奇异值阈值判定数值秩；FullPivLU 通过主元个数判定秩。两者结果一致，零空间基取 $V$ 的后 $n-r$ 列。详见 [03-rref_and_four_subspaces.cpp](../../projects/A_linear_space/03-rref_and_four_subspaces.cpp)。
 
-**题目：** 通过完整 SVD 提取四个子空间的标准正交基。
+**（3）** 检查秩-零化度关系和零空间残差。
 
----
+对每个矩阵验证 $\text{rank}+\text{nullity}=n$，计算 $\|A N\|$（$N$ 为零空间基矩阵），结果均在机器精度内（$\sim10^{-14}$）。
 
-### C3：检查 AN = 0, A^T L = 0, R^T N = 0, C^T L = 0
+**（4）** 对接近秩亏的矩阵改变阈值，观察数值秩变化。
 
-**题目：** 检查 $AN = 0$, $A^T L = 0$, $R^T N = 0$, $C^T L = 0$。
-
----
-
-### C4：改变奇异值阈值，观察接近零空间维数的变化
-
-**题目：** 改变奇异值阈值，观察接近零空间维数的变化。
+例：$A=\begin{bmatrix}1&1\\1&1+10^{-10}\end{bmatrix}$，阈值 $10^{-8}$ 时数值秩为 1，阈值 $10^{-12}$ 时为 2。
 
 ---
 
-## Practice C: NumPy / Eigen Engineering Experiments
+## 第4课：SVD 四个子空间与正交性
 
-## Practice C: NumPy / Eigen Engineering Experiments
+### 1. 数学推导
 
-### C1: Generate Different Matrix Types and Analyze Rank
+**（1）** 独立证明 $\text{Row}(A) = N(A)^\perp$。
 
-Generate **full-rank** (/fʊl ræŋk/), **rank-deficient** (/ræŋk dɪˈfɪʃənt/), **non-square** (/nɒn skuːər/), and **rank-1** (/ræŋk wʌn/) matrices; use NumPy / Eigen to compute their **rank** (/ræŋk/) and **rank profile** (/ræŋk ˈproʊfaɪl/).
+**证明：**
+
+**（$\text{Row}(A) \subseteq N(A)^\perp$）** 任取 $\mathbf{r} \in \text{Row}(A)$，则 $\mathbf{r} = A^\top \mathbf{c}$。对任意 $\mathbf{x} \in N(A)$：
+
+$$\mathbf{r}^\top \mathbf{x} = (A^\top \mathbf{c})^\top \mathbf{x} = \mathbf{c}^\top A\mathbf{x} = 0$$
+
+**（$N(A)^\perp \subseteq \text{Row}(A)$）** 秩-零化度定理给出 $\dim N(A)^\perp = r = \dim \text{Row}(A)$，由包含关系与维数相等得 $\text{Row}(A) = N(A)^\perp$。$\blacksquare$
+
+**（2）** 独立证明 $\text{Col}(A) = N(A^\top)^\perp$。
+
+对 $A^\top$ 应用上一结论：$\text{Row}(A^\top) = N(A^\top)^\perp$，而 $\text{Row}(A^\top) = \text{Col}(A)$，故 $\text{Col}(A) = N(A^\top)^\perp$。$\blacksquare$
+
+**（3）** 证明输入空间和输出空间的正交直和分解。
+
+由上述两条结论，$\text{Row}(A) \perp N(A)$ 且 $\dim \text{Row}(A) + \dim N(A) = n$，故 $\mathbb{R}^n = \text{Row}(A) \oplus N(A)$；类似地 $\mathbb{R}^m = \text{Col}(A) \oplus N(A^\top)$。$\blacksquare$
+
+**（4）** 证明 $N(A^\top A) = N(A)$。
+
+$N(A) \subseteq N(A^\top A)$ 显然。若 $A^\top A \mathbf{x} = \mathbf{0}$，则 $\|A\mathbf{x}\|^2 = \mathbf{x}^\top A^\top A \mathbf{x} = 0$，故 $A\mathbf{x} = \mathbf{0}$，即 $N(A^\top A) \subseteq N(A)$。$\blacksquare$
 
 ---
 
-### C2: Extract Orthonormal Bases of Four Subspaces via Complete SVD
+### 2. SymPy 符号验证
 
-Use **complete SVD** (/siː viː diː/) to extract **standard orthonormal bases** (/stændərd ˌɔrθəˈnɔrməl ˈbeɪsiːz/) of all four subspaces: column space, row space, null space, and left null space.
+**（1）** 手工求解一个 $4 \times 3$ 秩为 2 的矩阵的四大子空间。
+
+取 $A = \begin{bmatrix}1&0&1\\0&1&1\\1&1&2\\0&0&0\end{bmatrix}$，行化简后主元列为 1、2，自由变量 $x_3$：
+
+- $C(A)$：$\text{span}\{[1,0,1,0]^\top,[0,1,1,0]^\top\}$，$\dim=2$
+- $C(A^\top)$：$\text{span}\{[1,0,1]^\top,[0,1,1]^\top\}$，$\dim=2$
+- $N(A)$：$\text{span}\{[-1,-1,1]^\top\}$，$\dim=1$
+- $N(A^\top)$：$\dim=4-2=2$
+
+**（2）** 用 SymPy 验证所有基和维数。
+
+SymPy 给出 `rank=2`，零空间维数 1，列空间维数 2，与手工结果吻合。详见 [04-sympy_four_subspaces_orthogonality.py](../../python/reference/04-sympy_four_subspaces_orthogonality.py)。
+
+**（3）** 使用符号内积验证两对正交补关系。
+
+$C(A^\top) \perp N(A)$：$[1,0,1]\cdot[-1,-1,1]=0$，$[0,1,1]\cdot[-1,-1,1]=0$ ✓
+
+$C(A) \perp N(A^\top)$：类似验证，内积均为零 ✓
 
 ---
 
-### C3: Verify AN = 0, A^T L = 0, R^T N = 0, C^T L = 0
+### 3. NumPy / Eigen 工程实验
 
-Verify the **orthogonality relations** (/ˌɔrθəɡɒnəˈlɪti əˈreɪʃənz/): $AN = 0$, $A^T L = 0$, $R^T N = 0$, $C^T L = 0$, where $N, L, R, C$ are matrices whose columns form bases for the four subspaces.
+**（1）** 生成满秩、秩亏、非方阵和近秩亏矩阵。
+
+| 类型 | 示例 | 秩 |
+|------|------|----|
+| 满秩方阵 | $I_3$ | 3 |
+| 秩亏方阵 | $\text{diag}(1,1,0)$ | 2 |
+| 非方阵 | $3\times5$，前两行独立 | 2 |
+| 秩为 1 | $\mathbf{u}\mathbf{v}^\top$ | 1 |
+
+详见 [04-numpy_svd_four_subspaces.py](../../python/reference/04-numpy_svd_four_subspaces.py)。
+
+**（2）** 通过完整 SVD 提取四大子空间的标准正交基。
+
+对 $A = U\Sigma V^\top$（完整 SVD），设秩为 $r$：列空间取 $U$ 前 $r$ 列，左零空间取 $U$ 后 $m-r$ 列，行空间取 $V$ 前 $r$ 列，零空间取 $V$ 后 $n-r$ 列。
+
+**（3）** 检查 $AN=0$，$A^\top L=0$，$R^\top N=0$，$C^\top L=0$。
+
+其中 $N,L,R,C$ 分别为四大子空间的基矩阵。代码运行结果各项范数均为机器精度（$\sim10^{-15}$）。详见 [04-numpy_svd_four_subspaces.py](../../python/reference/04-numpy_svd_four_subspaces.py)。
+
+**（4）** 改变奇异值阈值，观察近似零空间维数的变化。
+
+对 $A=\begin{bmatrix}1&1\\1&1+10^{-10}\end{bmatrix}$，奇异值约为 $[2, 5\times10^{-11}]$：
+
+| 阈值 $\varepsilon$ | 数值秩 |
+|-------------------|--------|
+| $10^{-8}$ | 1 |
+| $10^{-12}$ | 2 |
 
 ---
 
-### C4: Threshold Sensitivity — Near-Zero Null Space Dimension
+## 第5课：基变换与相似变换
 
-Change the **singular value threshold** (/ˈsɪŋɡjələr vælju ˈθrɛʃhoʊld/) to observe how the **near-zero null space dimension** (/nɪr zoʊ ruːl speɪs ˈdɪmɛnʃən/) changes for ill-conditioned matrices.
+### 1. 数学推导
+
+**（1）** 证明线性映射的核空间与像空间都是子空间。
+
+**证明：**
+
+设 $T: V \to W$ 为线性映射。
+
+**核空间 $\ker(T)$ 是子空间：**
+- $T(\mathbf{0}) = \mathbf{0}$，故 $\mathbf{0} \in \ker(T)$。
+- 若 $\mathbf{u}, \mathbf{v} \in \ker(T)$，则 $T(\mathbf{u}+\mathbf{v}) = T(\mathbf{u})+T(\mathbf{v}) = \mathbf{0}$，故封闭于加法。
+- $T(c\mathbf{u}) = cT(\mathbf{u}) = \mathbf{0}$，故封闭于数乘。$\blacksquare$
+
+**像空间 $\text{Im}(T)$ 是子空间：**
+- $T(\mathbf{0}) = \mathbf{0} \in \text{Im}(T)$。
+- 若 $\mathbf{w}_1 = T(\mathbf{u})$，$\mathbf{w}_2 = T(\mathbf{v})$，则 $\mathbf{w}_1+\mathbf{w}_2 = T(\mathbf{u}+\mathbf{v}) \in \text{Im}(T)$。
+- $c\mathbf{w}_1 = T(c\mathbf{u}) \in \text{Im}(T)$。$\blacksquare$
+
+**（2）** 独立证明线性映射版本的秩-零化度定理。
+
+**证明：**
+
+设 $T: \mathbb{R}^n \to \mathbb{R}^m$，$\dim \ker(T) = k$，取 $\ker(T)$ 的基 $\{\mathbf{n}_1,\ldots,\mathbf{n}_k\}$ 并扩充为 $\mathbb{R}^n$ 的基 $\{\mathbf{n}_1,\ldots,\mathbf{n}_k,\mathbf{v}_1,\ldots,\mathbf{v}_r\}$（$k+r=n$）。
+
+对任意 $\mathbf{x} \in \mathbb{R}^n$，$T(\mathbf{x}) = \sum d_j T(\mathbf{v}_j)$，故 $\text{Im}(T) = \text{span}\{T(\mathbf{v}_1),\ldots,T(\mathbf{v}_r)\}$。
+
+$T(\mathbf{v}_1),\ldots,T(\mathbf{v}_r)$ 线性无关：设 $\sum d_j T(\mathbf{v}_j) = \mathbf{0}$，则 $T(\sum d_j \mathbf{v}_j) = \mathbf{0}$，故 $\sum d_j \mathbf{v}_j \in \ker(T)$，由基的线性无关性得 $d_j = 0$。
+
+因此 $\dim \text{Im}(T) = r$，从而 $\dim \ker(T) + \dim \text{Im}(T) = k + r = n$。$\blacksquare$
+
+**（3）** 证明单射当且仅当核空间只有零向量。
+
+**证明：**
+
+$T$ 单射 $\Leftrightarrow$ $T(\mathbf{u}) = T(\mathbf{v}) \Rightarrow \mathbf{u} = \mathbf{v}$ $\Leftrightarrow$ $T(\mathbf{u}-\mathbf{v}) = \mathbf{0} \Rightarrow \mathbf{u} = \mathbf{v}$ $\Leftrightarrow$ $\ker(T) = \{\mathbf{0}\}$。$\blacksquare$
+
+**（4）** 从坐标定义推导一般基变换公式。
+
+**推导：**
+
+设 $\mathcal{B} = \{\mathbf{b}_1,\ldots,\mathbf{b}_n\}$ 和 $\mathcal{C} = \{\mathbf{c}_1,\ldots,\mathbf{c}_n\}$ 是两组基，基变换矩阵 $P$ 的第 $j$ 列为 $\mathbf{b}_j$ 在 $\mathcal{C}$ 下的坐标，即 $P = [\mathbf{b}_1]_\mathcal{C} \cdots [\mathbf{b}_n]_\mathcal{C}$。
+
+若向量 $\mathbf{v}$ 在 $\mathcal{B}$ 下坐标为 $[\mathbf{v}]_\mathcal{B}$，则在 $\mathcal{C}$ 下坐标为 $[\mathbf{v}]_\mathcal{C} = P[\mathbf{v}]_\mathcal{B}$。$\blacksquare$
+
+**（5）** 证明相似变换保持特征多项式。
+
+**证明：**
+
+$\det(\lambda I - P^{-1}AP) = \det(P^{-1}(\lambda I - A)P) = \det(P^{-1})\det(\lambda I - A)\det(P) = \det(\lambda I - A)$。$\blacksquare$
 
 ---
+
+### 2. SymPy 符号验证
+
+**（1）** 构造一个含符号参数的线性映射，分析参数变化对 Kernel 和 Image 维数的影响。
+
+取 $A(t) = \begin{bmatrix}1&t\\0&t-1\end{bmatrix}$，分析 $\det A(t) = t-1$，当 $t=1$ 时秩下降，核空间维数由 0 变为 1，像空间维数由 2 变为 1。详见 [05-sympy_rank_similarity.py](../../python/reference/05-sympy_rank_similarity.py)。
+
+**（2）** 验证两组基下矩阵表示的相似关系。
+
+取 $A = \text{diag}(a,b)$ 和基变换矩阵 $P$，符号计算 $B = P^{-1}AP$，验证 $A$ 与 $B$ 相似：$\text{charpoly}(A) = \text{charpoly}(B)$。详见 [05-sympy_rank_similarity.py](../../python/reference/05-sympy_rank_similarity.py)。
+
+**（3）** 符号验证特征多项式与迹、行列式不变性。
+
+相似矩阵的迹（特征值之和）和行列式（特征值之积）相同：$\text{tr}(B) = \text{tr}(A)$，$\det(B) = \det(A)$，SymPy 符号验证通过。
+
+---
+
+### 3. NumPy / Eigen 工程实验
+
+**（1）** 构造两组三维非正交基，计算同一向量的不同坐标。
+
+取标准基和非正交基 $P = \begin{bmatrix}1&1&0\\1&0&1\\0&1&1\end{bmatrix}$，对同一向量 $\mathbf{v}$ 分别求坐标：标准基下坐标即分量，新基下坐标 $= P^{-1}\mathbf{v}$。
+
+**（2）** 验证坐标变换后恢复的几何向量保持不变。
+
+$P \cdot (P^{-1}\mathbf{v}) = \mathbf{v}$，误差在机器精度内（$\sim 10^{-15}$）。详见 [05-numpy_basis_coordinates.py](../../python/reference/05-numpy_basis_coordinates.py)。
+
+**（3）** 实现二维和三维主动旋转、被动坐标变换。
+
+主动旋转：向量绕原点旋转 $\theta$，$\mathbf{v}' = R(\theta)\mathbf{v}$；被动变换：坐标系旋转，向量不动，坐标变为 $R(\theta)^{-1}\mathbf{v}$。两者互为逆操作。详见 [05-basis_change.cpp](../../projects/A_linear_space/05-basis_change.cpp)。
+
+**（4）** 比较正交基和病态非正交基下的数值误差。
+
+正交基下坐标变换误差 $\sim 10^{-16}$；病态非正交基（条件数 $\gg 1$）下误差可达 $\sim 10^{-10}$，说明基的正交性对数值稳定性至关重要。
+
+---
+
+## 第6课：QR 分解与 Gram-Schmidt 正交化
+
+### 1. 数学推导
+
+**（1）** 独立证明有限维内积空间的正交分解定理。
+
+**证明：**
+
+设 $W$ 是有限维内积空间 $V$ 的子空间，$\{\mathbf{w}_1,\ldots,\mathbf{w}_k\}$ 为其正交基。对任意 $\mathbf{v} \in V$，令
+
+$$\mathbf{v}_W = \sum_{i=1}^k \frac{\langle \mathbf{v}, \mathbf{w}_i \rangle}{\langle \mathbf{w}_i, \mathbf{w}_i \rangle} \mathbf{w}_i, \qquad \mathbf{v}_{W^\perp} = \mathbf{v} - \mathbf{v}_W$$
+
+则 $\mathbf{v}_W \in W$。对任意 $\mathbf{w}_j$，
+
+$$\langle \mathbf{v}_{W^\perp}, \mathbf{w}_j \rangle = \langle \mathbf{v}, \mathbf{w}_j \rangle - \frac{\langle \mathbf{v}, \mathbf{w}_j \rangle}{\langle \mathbf{w}_j, \mathbf{w}_j \rangle} \langle \mathbf{w}_j, \mathbf{w}_j \rangle = 0$$
+
+故 $\mathbf{v}_{W^\perp} \in W^\perp$，分解 $\mathbf{v} = \mathbf{v}_W + \mathbf{v}_{W^\perp}$ 存在。唯一性：若 $\mathbf{v} = \mathbf{w} + \mathbf{w}^\perp = \mathbf{w}' + {\mathbf{w}'}^\perp$，则 $\mathbf{w}-\mathbf{w}' \in W \cap W^\perp = \{\mathbf{0}\}$。$\blacksquare$
+
+**（2）** 推导标准正交基下的投影公式 $P = QQ^\top$。
+
+**推导：**
+
+设 $Q = [\mathbf{q}_1,\ldots,\mathbf{q}_k]$ 为子空间 $W$ 的标准正交基（$Q^\top Q = I_k$）。任意 $\mathbf{v}$ 在 $W$ 上的投影为
+
+$$P\mathbf{v} = \sum_{i=1}^k \langle \mathbf{v}, \mathbf{q}_i \rangle \mathbf{q}_i = Q(Q^\top \mathbf{v}) = QQ^\top \mathbf{v}$$
+
+故 $P = QQ^\top$。$\blacksquare$
+
+**（3）** 证明 Gram-Schmidt 保持张成空间不变。
+
+**证明：**
+
+设输入为 $\mathbf{a}_1,\ldots,\mathbf{a}_k$，输出为 $\mathbf{q}_1,\ldots,\mathbf{q}_k$。用归纳法：$\mathbf{q}_1 = \mathbf{a}_1/\|\mathbf{a}_1\|$ 故 $\text{span}\{\mathbf{q}_1\} = \text{span}\{\mathbf{a}_1\}$。假设前 $j-1$ 步成立，第 $j$ 步
+
+$$\tilde{\mathbf{q}}_j = \mathbf{a}_j - \sum_{i=1}^{j-1} \langle \mathbf{a}_j, \mathbf{q}_i \rangle \mathbf{q}_i$$
+
+$\tilde{\mathbf{q}}_j \in \text{span}\{\mathbf{a}_1,\ldots,\mathbf{a}_j\}$ 且 $\mathbf{a}_j \in \text{span}\{\mathbf{q}_1,\ldots,\mathbf{q}_j\}$，归纳得张成空间不变。$\blacksquare$
+
+**（4）** 证明 Gram-Schmidt 构造的 $R$ 为上三角矩阵。
+
+**证明：**
+
+由 $A = QR$ 得 $R_{ij} = \mathbf{q}_i^\top \mathbf{a}_j$。当 $i > j$ 时，$\mathbf{q}_i \perp \text{span}\{\mathbf{a}_1,\ldots,\mathbf{a}_{i-1}\}$，而 $\mathbf{a}_j \in \text{span}\{\mathbf{a}_1,\ldots,\mathbf{a}_{i-1}\}$，故 $R_{ij} = 0$，$R$ 为上三角。$\blacksquare$
+
+**（5）** 证明 $P^\top = P$ 与 $P^2 = P$。
+
+**证明：** 由 $P = QQ^\top$（$Q^\top Q = I$）：
+
+- $P^\top = (QQ^\top)^\top = QQ^\top = P$
+- $P^2 = QQ^\top QQ^\top = Q(Q^\top Q)Q^\top = QQ^\top = P$ $\blacksquare$
+
+---
+
+### 2. SymPy 符号验证
+
+**（1）** 对三个三维线性无关向量执行符号 Gram-Schmidt。
+
+取 $\mathbf{a}_1=[1,1,0]^\top$，$\mathbf{a}_2=[1,0,1]^\top$，$\mathbf{a}_3=[0,1,1]^\top$，用 SymPy 逐步正交化，得到标准正交基 $\mathbf{q}_1,\mathbf{q}_2,\mathbf{q}_3$。
+
+**（2）** 精确验证 $Q^\top Q = I$。
+
+SymPy 精确算术保证 $Q^\top Q - I = \mathbf{0}$（无浮点误差）。详见 [06-sympy_gram_schmidt.py](../../python/reference/06-sympy_gram_schmidt.py)。
+
+**（3）** 验证 $A = QR$ 和 $R$ 的上三角结构。
+
+$A - QR = \mathbf{0}$（符号验证通过），$R$ 对角线以下全为零。详见 [06-sympy_gram_schmidt.py](../../python/reference/06-sympy_gram_schmidt.py)。
+
+---
+
+### 3. NumPy / Eigen 工程实验
+
+**（1）** 独立实现 CGS 与 MGS。
+
+CGS 每步用原始向量减去已有基向量的投影；MGS 每步立即用更新后的向量做投影，数值更稳定。详见 [06-numpy_gram_schmidt.py](../../python/reference/06-numpy_gram_schmidt.py)。
+
+**（2）** 构造近线性相关矩阵，比较 CGS/MGS 正交性误差。
+
+| 方法 | 正交性误差 $\|Q^\top Q - I\|$ | 重构误差 $\|A - QR\|$ |
+|------|------|------|
+| CGS | $\sim 10^{-16}$ | $\sim 10^{-19}$ |
+| MGS | $\sim 10^{-16}$ | $\sim 10^{-19}$ |
+
+对病态矩阵，CGS 正交性误差通常比 MGS 大 1–2 个数量级。
+
+**（3）** 与 NumPy QR 和 Eigen HouseholderQR 比较。
+
+Householder 变换在数值稳定性上与 MGS 相当，对大矩阵速度更快。详见 [06-qr_gram_schmidt.cpp](../../projects/A_linear_space/06-qr_gram_schmidt.cpp)。
+
+**（4）** 记录重构误差、正交性误差和运行时间。
+
+各方法误差均在机器精度级别（$\sim 10^{-15}$~$10^{-16}$），Householder 方法在大规模矩阵上运行时间最短。

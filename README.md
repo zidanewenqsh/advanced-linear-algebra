@@ -25,14 +25,7 @@ cmake -S . -B build
 cmake --build build
 ```
 
-`build/compile_commands.json` 会自动生成，供 clangd 使用。
-
-```bash
-cmake -S . -B build
-cmake --build build
-```
-
-`build/compile_commands.json` is generated automatically for clangd.
+`build/compile_commands.json` 会自动生成，供 clangd 使用。`build/compile_commands.json` is generated automatically for clangd.
 
 ---
 
@@ -62,10 +55,6 @@ docs/              # 推导笔记与报告 / Derivations & reports
 
 ### A. 线性空间 / Linear Space
 
-| 编号 | 文件 | 主题 |
-|------|------|------|
-| 01 | [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | 向量在直线上的投影 / Vector projection onto a line |
-
 编号对应关系：C++ 实现在 `projects/A_linear_space/`，Python 参考在 `python/reference/`，编号一致。
 
 Each id maps C++ implementation in `projects/A_linear_space/` to Python reference in `python/reference/`.
@@ -77,6 +66,7 @@ Each id maps C++ implementation in `projects/A_linear_space/` to Python referenc
 | 03 | [03-rref_and_four_subspaces.cpp](projects/A_linear_space/03-rref_and_four_subspaces.cpp) | [03-rref_and_four_subspaces.py](python/reference/03-rref_and_four_subspaces.py) | 行化简与四个基本子空间 / RREF and four subspaces |
 | 04 | [04-svd_four_subspaces.cpp](projects/A_linear_space/04-svd_four_subspaces.cpp) | [04-sympy_four_subspaces_orthogonality.py](python/reference/04-sympy_four_subspaces_orthogonality.py) · [04-numpy_svd_four_subspaces.py](python/reference/04-numpy_svd_four_subspaces.py) | SVD 四个基本子空间与正交性 / SVD four subspaces and orthogonality |
 | 05 | [05-basis_change.cpp](projects/A_linear_space/05-basis_change.cpp) | [05-sympy_rank_similarity.py](python/reference/05-sympy_rank_similarity.py) · [05-numpy_basis_coordinates.py](python/reference/05-numpy_basis_coordinates.py) | 基变换与相似变换 / Basis change and similarity transformation |
+| 06 | [06-qr_gram_schmidt.cpp](projects/A_linear_space/06-qr_gram_schmidt.cpp) | [06-sympy_gram_schmidt.py](python/reference/06-sympy_gram_schmidt.py) · [06-numpy_gram_schmidt.py](python/reference/06-numpy_gram_schmidt.py) | QR 分解与 Gram-Schmidt 正交化 / QR decomposition and Gram-Schmidt orthogonalization |
 
 ---
 

@@ -32,42 +32,43 @@ cmake --build build
 ## 目录结构 / Project Layout
 
 ```
-projects/          # 各章节可执行示例 / Chapter demos
-  A_linear_space/  # A. 线性空间
-  B_decompositions/
-  C_numerical_solver/
-  D_nonlinear_optimization/
-  E_geometry_robotics/
-  F_state_estimation/
-  G_final_system/
+projects/          # 各周可执行示例 / Weekly demos
+  W01_linear_algebra/   # W01. 线性代数基础
+  W02_xxx/              # W02. （待定）
+python/            # 验证脚本与可视化 / Verification & visualization
+  
+    W01/           # W01 对应 Python 脚本
+    W02/
+docs/              # 推导笔记与报告 / Derivations & reports
+  derivations/
+    W01-linear_algebra.md
 include/           # 头文件库 / Header-only library
 src/               # 公共实现 / Shared implementations
 tests/             # 单元测试 / Unit tests
-benchmarks/        # 性能基准 / Benchmarks
-python/            # 验证脚本与可视化 / Verification & visualization
-datasets/          # 测试数据集 / Test datasets
-docs/              # 推导笔记与报告 / Derivations & reports
 ```
 
 ---
 
 ## 章节进度 / Chapter Progress
 
-### A. 线性空间 / Linear Space
+## 章节进度 / Chapter Progress
 
-编号对应关系：C++ 实现在 `projects/A_linear_space/`，Python 参考在 `python/reference/`，编号一致。
+### W01. 线性代数基础 / Linear Algebra Foundations
 
-Each id maps C++ implementation in `projects/A_linear_space/` to Python reference in `python/reference/`.
+编号对应关系：C++ 实现在 `projects/W01_linear_algebra/`，Python 参考在 `python/W01/`。
 
-| 编号 | C++ | Python | 主题 |
+Each id maps C++ in `projects/W01_linear_algebra/` to Python in `python/W01/`.
+
+| 课次 | C++ | Python | 主题 |
 |------|-----|--------|------|
-| 01 | [01-vector_projection.cpp](projects/A_linear_space/01-vector_projection.cpp) | [01-vector_projection.py](python/reference/01-vector_projection.py) · [01-vector_projection_symbolic.py](python/reference/01-vector_projection_symbolic.py) | 向量投影 / Vector projection |
-| 02 | [02-rank_numerical.cpp](projects/A_linear_space/02-rank_numerical.cpp) | [02-rank_and_subspaces.py](python/reference/02-rank_and_subspaces.py) · [02-rank_numerical.py](python/reference/02-rank_numerical.py) | 秩与子空间 / Rank and subspaces |
-| 03 | [03-rref_and_four_subspaces.cpp](projects/A_linear_space/03-rref_and_four_subspaces.cpp) | [03-rref_and_four_subspaces.py](python/reference/03-rref_and_four_subspaces.py) | 行化简与四个基本子空间 / RREF and four subspaces |
-| 04 | [04-svd_four_subspaces.cpp](projects/A_linear_space/04-svd_four_subspaces.cpp) | [04-sympy_four_subspaces_orthogonality.py](python/reference/04-sympy_four_subspaces_orthogonality.py) · [04-numpy_svd_four_subspaces.py](python/reference/04-numpy_svd_four_subspaces.py) | SVD 四个基本子空间与正交性 / SVD four subspaces and orthogonality |
-| 05 | [05-basis_change.cpp](projects/A_linear_space/05-basis_change.cpp) | [05-sympy_rank_similarity.py](python/reference/05-sympy_rank_similarity.py) · [05-numpy_basis_coordinates.py](python/reference/05-numpy_basis_coordinates.py) | 基变换与相似变换 / Basis change and similarity transformation |
-| 06 | [06-qr_gram_schmidt.cpp](projects/A_linear_space/06-qr_gram_schmidt.cpp) | [06-sympy_gram_schmidt.py](python/reference/06-sympy_gram_schmidt.py) · [06-numpy_gram_schmidt.py](python/reference/06-numpy_gram_schmidt.py) | QR 分解与 Gram-Schmidt 正交化 / QR decomposition and Gram-Schmidt orthogonalization |
-| 07 | [07-least_squares.cpp](projects/A_linear_space/07-least_squares.cpp) | [07-sympy_projection_least_squares.py](python/reference/07-sympy_projection_least_squares.py) · [07-numpy_least_squares.py](python/reference/07-numpy_least_squares.py) | 投影与最小二乘 / Projection and least squares |
+| L01 | [L01-vector_projection.cpp](projects/W01_linear_algebra/L01-vector_projection.cpp) | [L01-numpy_vector_projection.py](python/W01/L01-numpy_vector_projection.py) · [L01-sympy_vector_projection.py](python/W01/L01-sympy_vector_projection.py) | 向量与正交投影 / Vector and orthogonal projection |
+| L02 | [L02-rank_numerical.cpp](projects/W01_linear_algebra/L02-rank_numerical.cpp) | [L02-numpy_rank_numerical.py](python/W01/L02-numpy_rank_numerical.py) · [L02-sympy_rank_subspaces.py](python/W01/L02-sympy_rank_subspaces.py) | 矩阵秩与子空间 / Matrix rank and subspaces |
+| L03 | [L03-rref_and_four_subspaces.cpp](projects/W01_linear_algebra/L03-rref_and_four_subspaces.cpp) | [L03-numpy_rref_nullspace.py](python/W01/L03-numpy_rref_nullspace.py) · [L03-sympy_four_subspaces.py](python/W01/L03-sympy_four_subspaces.py) | 四大基本子空间 / Four fundamental subspaces |
+| L04 | [L04-svd_four_subspaces.cpp](projects/W01_linear_algebra/L04-svd_four_subspaces.cpp) | [L04-numpy_svd_four_subspaces.py](python/W01/L04-numpy_svd_four_subspaces.py) · [L04-sympy_svd_orthogonality.py](python/W01/L04-sympy_svd_orthogonality.py) | SVD 与正交性 / SVD and orthogonality |
+| L05 | [L05-basis_change.cpp](projects/W01_linear_algebra/L05-basis_change.cpp) | [L05-numpy_basis_coordinates.py](python/W01/L05-numpy_basis_coordinates.py) · [L05-sympy_rank_similarity.py](python/W01/L05-sympy_rank_similarity.py) | 基变换与相似变换 / Basis change and similarity |
+| L06 | [L06-qr_gram_schmidt.cpp](projects/W01_linear_algebra/L06-qr_gram_schmidt.cpp) | [L06-numpy_gram_schmidt.py](python/W01/L06-numpy_gram_schmidt.py) · [L06-sympy_gram_schmidt.py](python/W01/L06-sympy_gram_schmidt.py) | Gram-Schmidt 与 QR / Gram-Schmidt and QR |
+| L07 | [L07-least_squares.cpp](projects/W01_linear_algebra/L07-least_squares.cpp) | [L07-numpy_least_squares.py](python/W01/L07-numpy_least_squares.py) · [L07-sympy_projection_least_squares.py](python/W01/L07-sympy_projection_least_squares.py) | 投影与最小二乘 / Projection and least squares |
+| L08 | — | — | 综合测试（待完成）/ Comprehensive test (pending) |
 
 ---
 

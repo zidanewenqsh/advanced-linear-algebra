@@ -30,36 +30,31 @@ python python/reference/01-vector_projection.py
 
 | 编号 | 位置 | 用途 |
 |------|------|------|
-| `NN-name.cpp` | `projects/<章节>/` | C++ 数值实现，用 Eigen |
-| `NN-numpy_name.py` | `python/reference/` | NumPy 数值验证 |
-| `NN-sympy_name.py` | `python/reference/` | SymPy 符号推导（可选） |
+| `LNN-name.cpp` | `projects/WXX_topic/` | C++ 数值实现，用 Eigen |
+| `LNN-numpy_name.py` | `python/WXX/` | NumPy 数值验证 |
+| `LNN-sympy_name.py` | `python/WXX/` | SymPy 符号推导（可选） |
 
-文档推导和习题解答放在 `docs/derivations/<章节>.md`，每章一个文件，按课次编号「第1课」「第2课」……
+文档推导和习题解答放在 `docs/derivations/WXX-topic.md`，每周一个文件，按课次「第1课」「第2课」……编排。
 
-章节目录：
+周次目录：
 
-- `A_linear_space` — 线性空间、基、秩、子空间
-- `B_decompositions` — 矩阵分解
-- `C_numerical_solver` — 数值求解器
-- `D_nonlinear_optimization` — 非线性优化
-- `E_geometry_robotics` — 几何与机器人
-- `F_state_estimation` — 状态估计
-- `G_final_system` — 综合系统
+- `W01_linear_algebra` — 线性代数基础（L01–L08）
+- `W02_xxx` — 待定
 
 ## CMakeLists 扩展规则
 
-新增章节时照现有 `A` 块的模式追加一个 `foreach` 块：
+新增周次时照现有 `W01` 块的模式追加一个 `foreach` 块：
 
 ```cmake
-file(GLOB B_SOURCES "projects/B_decompositions/*.cpp")
-foreach(src ${B_SOURCES})
+file(GLOB W02_SOURCES "projects/W02_xxx/*.cpp")
+foreach(src ${W02_SOURCES})
     get_filename_component(target_name ${src} NAME_WE)
     add_executable(${target_name} ${src})
     target_link_libraries(${target_name} PRIVATE Eigen3::Eigen)
 endforeach()
 ```
 
-`projects/<章节>/` 下所有 `.cpp` 文件会自动以文件名（去扩展名）作为可执行目标名，无需手动逐一注册。
+`projects/WXX_xxx/` 下所有 `.cpp` 文件会自动以文件名（去扩展名）作为可执行目标名，无需手动逐一注册。
 
 ## 工作习惯
 

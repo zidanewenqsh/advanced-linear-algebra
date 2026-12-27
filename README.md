@@ -67,6 +67,7 @@ Each id maps C++ implementation in `projects/A_linear_space/` to Python referenc
 | 04 | [04-svd_four_subspaces.cpp](projects/A_linear_space/04-svd_four_subspaces.cpp) | [04-sympy_four_subspaces_orthogonality.py](python/reference/04-sympy_four_subspaces_orthogonality.py) · [04-numpy_svd_four_subspaces.py](python/reference/04-numpy_svd_four_subspaces.py) | SVD 四个基本子空间与正交性 / SVD four subspaces and orthogonality |
 | 05 | [05-basis_change.cpp](projects/A_linear_space/05-basis_change.cpp) | [05-sympy_rank_similarity.py](python/reference/05-sympy_rank_similarity.py) · [05-numpy_basis_coordinates.py](python/reference/05-numpy_basis_coordinates.py) | 基变换与相似变换 / Basis change and similarity transformation |
 | 06 | [06-qr_gram_schmidt.cpp](projects/A_linear_space/06-qr_gram_schmidt.cpp) | [06-sympy_gram_schmidt.py](python/reference/06-sympy_gram_schmidt.py) · [06-numpy_gram_schmidt.py](python/reference/06-numpy_gram_schmidt.py) | QR 分解与 Gram-Schmidt 正交化 / QR decomposition and Gram-Schmidt orthogonalization |
+| 07 | [07-least_squares.cpp](projects/A_linear_space/07-least_squares.cpp) | [07-sympy_projection_least_squares.py](python/reference/07-sympy_projection_least_squares.py) · [07-numpy_least_squares.py](python/reference/07-numpy_least_squares.py) | 投影与最小二乘 / Projection and least squares |
 
 ---
 

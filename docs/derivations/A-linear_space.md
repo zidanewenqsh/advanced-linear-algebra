@@ -443,3 +443,99 @@ Householder 变换在数值稳定性上与 MGS 相当，对大矩阵速度更快
 **（4）** 记录重构误差、正交性误差和运行时间。
 
 各方法误差均在机器精度级别（$\sim 10^{-15}$~$10^{-16}$），Householder 方法在大规模矩阵上运行时间最短。
+
+---
+
+## 第7课：投影与最小二乘
+
+### 1. 数学推导
+
+**（1）** 独立证明正交投影的最短距离性质。
+
+**证明：**
+
+设 $P\mathbf{b}$ 为 $\mathbf{b}$ 在子空间 $W$ 上的投影，$\mathbf{w} \in W$ 任意。令 $\mathbf{e} = \mathbf{b} - P\mathbf{b} \perp W$，则 $P\mathbf{b} - \mathbf{w} \in W$，故
+
+$$\|\mathbf{b} - \mathbf{w}\|^2 = \|\mathbf{e} + (P\mathbf{b} - \mathbf{w})\|^2 = \|\mathbf{e}\|^2 + \|P\mathbf{b} - \mathbf{w}\|^2 \geq \|\mathbf{e}\|^2 = \|\mathbf{b} - P\mathbf{b}\|^2$$
+
+等号当且仅当 $\mathbf{w} = P\mathbf{b}$ 时成立。$\blacksquare$
+
+**（2）** 从几何正交性推导正规方程。
+
+**推导：**
+
+残差 $\mathbf{e} = \mathbf{b} - A\hat{\mathbf{x}}$ 必须正交于 $C(A)$（否则可进一步减小误差），即对所有 $\mathbf{a}_j$（$A$ 的列），$\mathbf{a}_j^\top \mathbf{e} = 0$，整理为
+
+$$A^\top(\mathbf{b} - A\hat{\mathbf{x}}) = \mathbf{0} \implies A^\top A\hat{\mathbf{x}} = A^\top \mathbf{b} \qquad \blacksquare$$
+
+**（3）** 从梯度和 Hessian 推导最小二乘最优性条件。
+
+**推导：**
+
+目标函数 $f(\mathbf{x}) = \tfrac{1}{2}\|A\mathbf{x} - \mathbf{b}\|^2$，梯度
+
+$$\nabla f = A^\top(A\mathbf{x} - \mathbf{b}) = A^\top A\mathbf{x} - A^\top \mathbf{b}$$
+
+Hessian $H = A^\top A$（半正定）。令 $\nabla f = \mathbf{0}$ 得正规方程；$H \succeq 0$ 保证该点为极小值。$\blacksquare$
+
+**（4）** 证明正交投影矩阵的对称性、幂等性及特征值性质。
+
+**证明：**
+
+$P = A(A^\top A)^{-1}A^\top$（满列秩时）。
+
+- **对称性：** $P^\top = (A(A^\top A)^{-1}A^\top)^\top = A(A^\top A)^{-\top}A^\top = A(A^\top A)^{-1}A^\top = P$。
+- **幂等性：** $P^2 = A(A^\top A)^{-1}\underbrace{A^\top A}_{I}(A^\top A)^{-1}A^\top = P$。
+- **特征值：** $P\mathbf{v} = \lambda \mathbf{v}$，由 $P^2 = P$ 得 $\lambda^2 = \lambda$，故 $\lambda \in \{0, 1\}$。$\blacksquare$
+
+**（5）** 证明所有最小二乘解之间的差属于 $\mathcal{N}(A)$。
+
+**证明：**
+
+设 $\hat{\mathbf{x}}_1, \hat{\mathbf{x}}_2$ 均满足正规方程 $A^\top A\hat{\mathbf{x}} = A^\top \mathbf{b}$，则
+
+$$A^\top A(\hat{\mathbf{x}}_1 - \hat{\mathbf{x}}_2) = \mathbf{0}$$
+
+由 $\mathcal{N}(A^\top A) = \mathcal{N}(A)$（已在第4课证明），得 $\hat{\mathbf{x}}_1 - \hat{\mathbf{x}}_2 \in \mathcal{N}(A)$。$\blacksquare$
+
+---
+
+### 2. SymPy 符号验证
+
+**（1）** 符号验证 $P^2 = P$、$P^\top = P$。
+
+取 $A = \begin{bmatrix}1&0\\1&1\\0&1\end{bmatrix}$，SymPy 计算 $P = A(A^\top A)^{-1}A^\top$，验证 $P^2 - P = \mathbf{0}$，$P^\top - P = \mathbf{0}$。详见 [07-sympy_projection_least_squares.py](../../python/reference/07-sympy_projection_least_squares.py)。
+
+**（2）** 验证 $\text{rank}(P) = \text{tr}(P)$。
+
+$P$ 的特征值只有 0 和 1，$\text{tr}(P) = $ 特征值之和 $=$ 值为 1 的特征值个数 $= \text{rank}(P)$，SymPy 数值验证通过。
+
+**（3）** 推导一个含参数的加权最小二乘问题。
+
+加权最小二乘：$\min_\mathbf{x} \|W^{1/2}(A\mathbf{x}-\mathbf{b})\|^2$，对应正规方程 $A^\top W A\hat{\mathbf{x}} = A^\top W\mathbf{b}$。取 $W = \text{diag}(w_1, w_2, w_3)$，SymPy 符号推导并验证。详见 [07-sympy_projection_least_squares.py](../../python/reference/07-sympy_projection_least_squares.py)。
+
+---
+
+### 3. NumPy / Eigen 工程实验
+
+**（1）** 实现正规方程、Householder QR、SVD 三种最小二乘求解方法。
+
+| 方法 | 核心接口 | 结果 |
+|------|----------|------|
+| 正规方程 | `np.linalg.solve(A.T@A, A.T@b)` | $[2/3, 5/3]$ |
+| Householder QR | `np.linalg.qr` + 回代 | $[2/3, 5/3]$ |
+| SVD | `np.linalg.lstsq` | $[2/3, 5/3]$ |
+
+三种方法结果一致，残差范数 $\approx 0.577$。详见 [07-numpy_least_squares.py](../../python/reference/07-numpy_least_squares.py) 和 [07-least_squares.cpp](../../projects/A_linear_space/07-least_squares.cpp)。
+
+**（2）** 构造病态矩阵，比较参数误差、残差和条件数。
+
+取近线性相关矩阵 $A$ 使条件数 $\kappa(A) \sim 10^6$，正规方程法误差放大 $\kappa^2$ 倍，SVD 法数值最稳定。
+
+**（3）** 构造秩亏系统，验证最小范数解。
+
+$A$ 秩亏时，$\text{lstsq}$ 返回最小范数解 $\hat{\mathbf{x}} = A^+ \mathbf{b}$（$A^+$ 为伪逆），满足 $\hat{\mathbf{x}} \perp \mathcal{N}(A)$。
+
+**（4）** 实现加权最小二乘，观察测量方差变化对估计结果的影响。
+
+权重 $w_i \propto 1/\sigma_i^2$，增大某测量的方差（降低权重）会减小其对估计的贡献，结果向其他测量偏移。
